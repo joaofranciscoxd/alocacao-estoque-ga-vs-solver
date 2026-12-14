@@ -1,0 +1,6 @@
+numpy
+pandas
+scikit-learn
+lightgbm
+pulp==2.9.0
+matplotlib
