@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+.ipynb_checkpoints/
+.DS_Store
+.vscode/
+# dados do Kaggle: nao versionar
+data/raw/*
+!data/raw/LEIA-ME.md
