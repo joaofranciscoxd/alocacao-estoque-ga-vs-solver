@@ -2,8 +2,7 @@
 
 ## Antes de publicar (checklist)
 
-- [ ] Rodar com os **dados reais** do Favorita (`--real`) e **atualizar os números** do post e do
-      README. Os números atuais vêm de dados sintéticos.
+- [x] Rodado com os **dados reais** do Favorita (`--real`); README e post com os números reais.
 - [ ] Substituir `<SEU NOME>` no arquivo `LICENSE`.
 - [ ] Conferir que nenhum dado interno de empresa entrou no repositório (não entrou: só dados
       sintéticos e o formato do dataset público).
@@ -28,12 +27,12 @@ onde empata e onde o GA compensa.
 >
 > Fui aumentando a complexidade em 4 níveis:
 >
-> 1️⃣ Problema linear → o solver (PuLP) vence. O GA chega a ~0,2% do ótimo, mas sem prova.
+> 1️⃣ Problema linear → o solver (PuLP) vence. O GA chega a ~0,3% do ótimo, mas sem prova.
 > 2️⃣ + caminhões inteiros e gôndola → o solver ainda vence (MILP não é "só linear").
-> 3️⃣ + demanda incerta → o GA passa o solver que usa a demanda média (até +[X]%), mas um solver
->    estocástico (cenários dentro do MILP) empata com ele.
+> 3️⃣ + demanda incerta → o GA passa o solver que usa a demanda média (de +1,4% a +11,5%), mas um solver
+>    estocástico (cenários dentro do MILP) fica no mesmo nível, até 0,15% à frente.
 > 4️⃣ + regras de negócio (validade, efeito vitrine, multa) → o GA vence o melhor modelo linear
->    por +[X]%.
+>    por +5,1%.
 >
 > O que aprendi:
 > • Se o problema cabe em equações, use o solver: é rápido e prova o ótimo.
@@ -41,7 +40,7 @@ onde empata e onde o GA compensa.
 > • Comparar com o adversário certo (o solver estocástico) muda a conclusão.
 > • Avaliar em cenários que o otimizador nunca viu é o que separa resultado de ilusão.
 >
-> Ressalvas: dados [sintéticos / do Favorita, Kaggle], com custos e regras simulados. Os números
+> Ressalvas: vendas reais do Favorita (Kaggle, 54 lojas), com custos, estoque e regras simulados. Os números
 > mostram o comportamento dos métodos, não o lucro de uma rede real.
 >
 > Código aberto e didático (cada etapa explicada): [LINK DO REPOSITÓRIO]
@@ -57,9 +56,9 @@ onde empata e onde o GA compensa.
 
 ## Perguntas que podem aparecer nos comentários (e as respostas honestas)
 
-- **"E um solver estocástico?"** Já está no repositório (SAA) e empata com o GA no nível 3.
+- **"E um solver estocástico?"** Já está no repositório (SAA) e fica no mesmo nível do GA no nível 3 (até 0,15% à frente).
 - **"O nível 4 poderia ser um MILP?"** Em teoria sim (binários de multa por cenário e linearização
   por partes), mas com esforço e tempo de solução bem maiores. Está nos próximos passos.
-- **"Os dados são reais?"** Vendas no formato do Favorita; custos e regras são simulados.
+- **"Os dados são reais?"** As vendas são reais (Favorita, Kaggle); custos, estoque e regras são simulados.
 - **"O GA sempre acha o mesmo resultado?"** Não; por isso são 3 execuções (mostradas com mínimo e
   máximo em `results/*.csv`).
